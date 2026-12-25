@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>268 Study Planner AI - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="58" height="58"><rect x="4" y="8" width="56" height="50" rx="7" fill="#ffffff" stroke="#1e5c3a" stroke-width="3"/><rect x="4" y="8" width="56" height="13" rx="7" fill="#1e5c3a"/><rect x="14" y="3" width="5" height="12" rx="2" fill="#1e5c3a"/><rect x="45" y="3" width="5" height="12" rx="2" fill="#1e5c3a"/><rect x="12" y="29" width="11" height="8" rx="2" fill="#f2b33d"/><rect x="27" y="29" width="11" height="8" rx="2" fill="#bcd8c4"/><rect x="42" y="29" width="11" height="8" rx="2" fill="#bcd8c4"/><rect x="12" y="42" width="11" height="8" rx="2" fill="#bcd8c4"/><rect x="27" y="42" width="11" height="8" rx="2" fill="#1e5c3a"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 268 - AI</p>
+    <h1>Study Planner AI</h1>
+    <p class="sub">Add your subjects, difficulty, priority and exam dates. The planner spreads your available hours day by day, weighted toward what is urgent and hard.</p>
+  </div>
+</header>
+<main>
+  <section class="notice"><strong>Honest label:</strong> this is a local, rule-based scheduling demo, not a cloud LLM. It does not know your syllabus, your teacher, or how fast you learn. It only distributes the hours you give it using the weighting formula explained below, so the plan is only as realistic as the numbers you enter.</section>
+
+  <section class="card">
+    <h2>How the scheduling algorithm works</h2>
+    <ol class="algo">
+      <li>Study days run from your start date up to, but not including, the latest exam date. A subject stops receiving hours on and after its own exam date.</li>
+      <li>Each subject gets a weight on each day: <strong>weight = priority x (0.6 + 0.2 x difficulty) x (1 + 7 / (days until exam + 1))</strong>. Higher priority, harder subjects and nearer exams all push the weight up, so urgency grows as the exam approaches.</li>
+      <li>Each day is split into 30-minute blocks. Blocks are shared between that day's eligible subjects in proportion to their weights, using the largest-remainder method so the day always adds up to exactly your available hours.</li>
+      <li>Total scheduled hours therefore always equal days x hours per day. Nothing is invented and no day is overfilled.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>1. Your subjects</h2>
+    <div class="formGrid">
+      <label>Subject name <input id="subName" type="text" placeholder="For example Mathematics"></label>
+      <label>Difficulty (1 easy to 5 hard)
+        <select id="subDifficulty"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+      </label>
+      <label>Priority (1 low to 5 high)
+        <select id="subPriority"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+      </label>
+      <label>Exam date <input id="subExam" type="date"></label>
+    </div>
+    <p class="error" id="subjectError" role="alert"></p>
+    <div class="controls"><button type="button" id="btnAddSubject" class="primary">Add subject</button></div>
+    <div class="tableWrap"><table>
+      <thead><tr><th>Subject</th><th>Difficulty</th><th>Priority</th><th>Exam date</th><th>Planned hours</th><th></th></tr></thead>
+      <tbody id="subjectBody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Your available time</h2>
+    <div class="formGrid">
+      <label>Start date <input id="startDate" type="date"></label>
+      <label>Study hours per day <input id="hoursPerDay" type="number" min="0.5" max="16" step="0.5" value="4"></label>
+    </div>
+    <p class="error" id="planError" role="alert"></p>
+    <div class="controls">
+      <button type="button" id="btnGenerate" class="primary">Generate schedule</button>
+      <button type="button" id="btnResetDemo">Reset demo data</button>
+    </div>
+    <p class="muted">Regenerating keeps sessions you already marked done when the same date and subject appear again.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Your schedule and progress</h2>
+    <div class="stats" id="stats"></div>
+    <div class="bar"><div id="progressFill"></div></div>
+    <p class="muted" id="progressText"></p>
+    <div id="scheduleList"></div>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
